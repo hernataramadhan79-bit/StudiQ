@@ -1,0 +1,219 @@
+@import "tailwindcss";
+@import "@fontsource/lora/400.css";
+@import "@fontsource/lora/600.css";
+@import "@fontsource/inter/400.css";
+@import "@fontsource/inter/500.css";
+@import "@fontsource/inter/600.css";
+@import "@fontsource/ibm-plex-mono/400.css";
+@import "@fontsource/ibm-plex-mono/500.css";
+
+@theme {
+  --color-ink: #1C2321;
+  --color-paper: #F7F5F0;
+  --color-margin: #2E5266;
+  --color-highlight: #C9A227;
+  --color-correct: #4B7B5F;
+  --color-alert: #A63D40;
+
+  --font-display: "Lora", serif;
+  --font-body: "Inter", sans-serif;
+  --font-mono: "IBM Plex Mono", monospace;
+
+  --spacing-margin-col: 18rem;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-body);
+    color: var(--color-ink);
+    background-color: var(--color-paper);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-display);
+    font-weight: 600;
+    color: var(--color-ink);
+  }
+
+  code, pre, kbd, samp {
+    font-family: var(--font-mono);
+  }
+
+  ::selection {
+    background-color: var(--color-highlight);
+    color: var(--color-ink);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+}
+
+@layer components {
+  .focus-ring {
+    outline: none;
+    ring: 2px;
+    ring-offset: 2px;
+    ring-offset-color: var(--color-paper);
+    ring-color: var(--color-margin);
+  }
+
+  .btn-primary {
+    padding: 0.5rem 1rem;
+    font-size: 0.875rem;
+    font-weight: 500;
+    color: var(--color-paper);
+    background-color: var(--color-margin);
+    border-radius: 0.5rem;
+    transition: background-color 0.2s;
+  }
+  .btn-primary:hover {
+    background-color: color-mix(in srgb, var(--color-margin) 90%, transparent);
+  }
+  .btn-primary:active {
+    background-color: var(--color-margin);
+  }
+  .btn-primary:focus {
+    outline: none;
+    ring: 2px;
+    ring-offset: 2px;
+    ring-offset-color: var(--color-paper);
+    ring-color: var(--color-margin);
+  }
+  .btn-primary:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+
+  .btn-secondary {
+    padding: 0.5rem 1rem;
+    font-size: 0.875rem;
+    font-weight: 500;
+    color: var(--color-margin);
+    background-color: transparent;
+    border: 1px solid var(--color-margin);
+    border-radius: 0.5rem;
+    transition: background-color 0.2s;
+  }
+  .btn-secondary:hover {
+    background-color: color-mix(in srgb, var(--color-margin) 10%, transparent);
+  }
+  .btn-secondary:active {
+    background-color: color-mix(in srgb, var(--color-margin) 20%, transparent);
+  }
+  .btn-secondary:focus {
+    outline: none;
+    ring: 2px;
+    ring-offset: 2px;
+    ring-offset-color: var(--color-paper);
+    ring-color: var(--color-margin);
+  }
+  .btn-secondary:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+
+  .btn-ghost {
+    padding: 0.5rem 1rem;
+    font-size: 0.875rem;
+    font-weight: 500;
+    color: var(--color-margin);
+    border-radius: 0.5rem;
+    transition: background-color 0.2s;
+  }
+  .btn-ghost:hover {
+    background-color: color-mix(in srgb, var(--color-margin) 10%, transparent);
+  }
+  .btn-ghost:active {
+    background-color: color-mix(in srgb, var(--color-margin) 20%, transparent);
+  }
+  .btn-ghost:focus {
+    outline: none;
+    ring: 2px;
+    ring-offset: 2px;
+    ring-offset-color: var(--color-paper);
+    ring-color: var(--color-margin);
+  }
+  .btn-ghost:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+
+  .input-base {
+    width: 100%;
+    padding: 0.5rem 0.75rem;
+    font-size: 0.875rem;
+    background-color: var(--color-paper);
+    border: 1px solid color-mix(in srgb, var(--color-margin) 30%, transparent);
+    border-radius: 0.5rem;
+  }
+  .input-base::placeholder {
+    color: color-mix(in srgb, var(--color-margin) 40%, transparent);
+  }
+  .input-base:focus {
+    border-color: var(--color-margin);
+    ring: 2px;
+    ring-color: color-mix(in srgb, var(--color-margin) 20%, transparent);
+  }
+  .input-base:disabled {
+    background-color: color-mix(in srgb, var(--color-margin) 5%, transparent);
+    cursor: not-allowed;
+  }
+
+  .card-base {
+    background-color: var(--color-paper);
+    border: 1px solid color-mix(in srgb, var(--color-margin) 20%, transparent);
+    border-radius: 0.75rem;
+    box-shadow: 0 1px 2px 0 rgb(0 0 0 / 0.05);
+  }
+
+  .margin-note-line {
+    position: absolute;
+    left: 100%;
+    margin-left: 0.5rem;
+    width: 1px;
+    height: 100%;
+    background-color: color-mix(in srgb, var(--color-margin) 30%, transparent);
+  }
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+
+  .animate-fade-in {
+    animation: fadeIn 0.2s ease-out;
+  }
+
+  .animate-slide-up {
+    animation: slideUp 0.3s ease-out;
+  }
+
+  .animate-flip {
+    animation: flip 0.6s ease-in-out;
+  }
+
+  @keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+
+  @keyframes slideUp {
+    from { opacity: 0; transform: translateY(8px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  @keyframes flip {
+    0% { transform: rotateY(0); }
+    50% { transform: rotateY(90deg); }
+    100% { transform: rotateY(0); }
+  }
+}
